@@ -1,0 +1,1 @@
+{ "name": "staff-shift-roster", "version": "1.0.0", "description": "Weekly staff roster maker", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "roster.js", "scripts": { "test": "node --test" } }
