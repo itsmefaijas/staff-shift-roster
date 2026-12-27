@@ -47,5 +47,45 @@
     var q = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     return [['Staff'].concat(dayNames)].concat(Object.keys(grid).map(function (p) { return [p].concat(grid[p]); })).map(function (r) { return r.map(q).join(','); }).join('\n');
   }
-  return { DEFAULT_SHIFTS: DEFAULT_SHIFTS, shiftHours: shiftHours, summary: summary, toCsv: toCsv };
+
+  /** Days (0-6) where fewer than `min` people are on shift. */
+  function coverageGaps(coverage, min) {
+    min = Number(min) || 0; var out = [];
+    coverage.forEach(function (c, i) { if (c < min) out.push(i); });
+    return out;
+  }
+
+  /** Weekly pay per person and in total. rates: { person: hourly } with a default for the rest. */
+  function labourCost(sum, rates, defaultRate) {
+    var per = {}, total = 0, d = Number(defaultRate) || 0;
+    Object.keys(sum.people).forEach(function (p) {
+      var r = rates && rates[p] !== '' && rates[p] != null && isFinite(Number(rates[p])) ? Number(rates[p]) : d;
+      var c = Math.round(sum.people[p].hours * r * 1000) / 1000;
+      per[p] = c; total += c;
+    });
+    return { per: per, total: Math.round(total * 1000) / 1000 };
+  }
+
+  /** Move everyone's pattern one day later, so days off rotate fairly week to week. */
+  function rotate(grid) {
+    var out = {};
+    Object.keys(grid).forEach(function (p) { var g = grid[p]; out[p] = [g[6]].concat(g.slice(0, 6)); });
+    return out;
+  }
+
+  /** Plain text roster for WhatsApp or a notice board. */
+  function toText(grid, shifts, dayNames, title) {
+    var byCode = {}; shifts.forEach(function (s) { byCode[s.code] = s; });
+    var lines = [title || 'Roster'];
+    dayNames.forEach(function (d, i) {
+      var on = Object.keys(grid).filter(function (p) { return shiftHours(byCode[grid[p][i]] || {}) > 0; }).map(function (p) {
+        var s = byCode[grid[p][i]]; return p + ' (' + s.name + ' ' + s.start + '-' + s.end + ')';
+      });
+      lines.push('', d + ':', on.length ? on.join('\n') : 'Nobody on shift');
+    });
+    return lines.join('\n');
+  }
+
+  return { DEFAULT_SHIFTS: DEFAULT_SHIFTS, shiftHours: shiftHours, summary: summary, toCsv: toCsv,
+    coverageGaps: coverageGaps, labourCost: labourCost, rotate: rotate, toText: toText };
 });

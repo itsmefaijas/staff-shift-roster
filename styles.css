@@ -103,3 +103,7 @@ main{max-width:1100px}
 .c-M{background:#e3f2fd}.c-E{background:#fff3e0}.c-N{background:#ede7f6}.c-S{background:#e8f5e9}.c-O{background:#f5f5f5}.c-L{background:#fce4ec}
 @media (prefers-color-scheme:dark){.c-M,.c-E,.c-N,.c-S,.c-O,.c-L{background:transparent}}
 @media print{.noprint{display:none}#grid select{border:0;appearance:none;background:none}}
+
+/* v3 features */
+tfoot th.gap{color:var(--err);background:color-mix(in srgb,var(--err) 10%,transparent)}
+input.rate{width:5.5rem;padding:.35rem .5rem;margin-top:.3rem}

@@ -25,6 +25,11 @@
         <label class="field"><span>Warn above (hours per week)</span><input type="number" id="limit" value="48" min="1"></label>
       </div>
       <div class="row">
+        <label class="field"><span>Fewest staff needed each day</span><input type="number" id="minStaff" value="1" min="0"></label>
+        <label class="field"><span>Hourly pay (default, optional)</span><input type="number" id="rate" step="any" min="0" placeholder="1.5">
+          <small>Set a different rate per person in the cost column below.</small></label>
+      </div>
+      <div class="row">
         <label class="field"><span>Add staff member</span><input id="newName" placeholder="Name"></label>
         <div class="field"><span>&nbsp;</span><button type="button" class="primary" id="add">Add</button></div>
       </div>
@@ -32,7 +37,10 @@
     <section class="card">
       <h2 id="title">Roster</h2>
       <div class="wrap"><table id="grid"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
-      <div class="actions noprint"><button type="button" id="print">Print</button><button type="button" id="csv">Download CSV</button><button type="button" id="copy">Copy last week's pattern to next week</button></div>
+      <div class="actions noprint"><button type="button" id="print">Print</button><button type="button" id="csv">Download CSV</button><button type="button" id="copy">Copy last week's pattern to next week</button><button type="button" id="rotate">Next week, days off moved one day</button><button type="button" id="text">Copy for WhatsApp</button></div>
+      <p id="gaps" class="note" hidden></p>
+      <p id="cost" class="muted"></p>
+      <p id="msg" class="muted noprint" role="status"></p>
     </section>
     <section class="card noprint">
       <h2>Shift types</h2>
